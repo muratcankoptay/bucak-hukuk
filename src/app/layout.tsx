@@ -3,7 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import WhatsAppWrapper from "@/components/WhatsAppWrapper";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,13 +18,13 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ttkhukuk.com"),
+  metadataBase: new URL("https://bucakhukuk.com"),
   title: {
-    default: "TTK Hukuk Bürosu | Av. Tahir Talha Kahraman | İstanbul Avukat",
-    template: "%s | TTK Hukuk Bürosu",
+    default: "Buçak Hukuk Bürosu | Av. Mehmet Burak Buçak | İstanbul Avukat",
+    template: "%s | Buçak Hukuk Bürosu",
   },
   description:
-    "TTK Hukuk Bürosu - Av. Tahir Talha Kahraman önderliğinde ceza, ticaret, aile ve iş hukuku alanlarında 15+ yıllık deneyimle profesyonel hukuki danışmanlık. İstanbul'da güvenilir avukatlık hizmeti.",
+    "Buçak Hukuk Bürosu - Av. Mehmet Burak Buçak önderliğinde ceza, ticaret, aile ve iş hukuku alanlarında profesyonel hukuki danışmanlık. İstanbul'da güvenilir avukatlık hizmeti.",
   keywords: [
     "istanbul avukat",
     "hukuk bürosu",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     "boşanma avukatı",
     "ticaret hukuku",
     "iş hukuku avukatı",
-    "TTK Hukuk",
-    "Tahir Talha Kahraman",
+    "Buçak Hukuk",
+    "Mehmet Burak Buçak",
     "avukatlık",
     "hukuki danışmanlık",
   ],
-  authors: [{ name: "Av. Tahir Talha Kahraman" }],
-  creator: "TTK Hukuk Bürosu",
-  publisher: "TTK Hukuk Bürosu",
+  authors: [{ name: "Av. Mehmet Burak Buçak" }],
+  creator: "Buçak Hukuk Bürosu",
+  publisher: "Buçak Hukuk Bürosu",
   formatDetection: {
     email: false,
     address: false,
@@ -48,25 +48,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: "https://ttkhukuk.com",
-    siteName: "TTK Hukuk Bürosu",
-    title: "TTK Hukuk Bürosu | Av. Tahir Talha Kahraman",
+    url: "https://bucakhukuk.com",
+    siteName: "Buçak Hukuk Bürosu",
+    title: "Buçak Hukuk Bürosu | Av. Mehmet Burak Buçak",
     description:
-      "15+ yıllık deneyimle ceza, ticaret, aile ve iş hukuku alanlarında profesyonel avukatlık hizmeti. Ücretsiz ön görüşme için hemen arayın.",
+      "Ceza, ticaret, aile ve iş hukuku alanlarında profesyonel avukatlık hizmeti. Ücretsiz ön görüşme için hemen arayın.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "TTK Hukuk Bürosu",
+        alt: "Buçak Hukuk Bürosu",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TTK Hukuk Bürosu | Av. Tahir Talha Kahraman",
+    title: "Buçak Hukuk Bürosu | Av. Mehmet Burak Buçak",
     description:
-      "15+ yıllık deneyimle profesyonel avukatlık hizmeti. Ücretsiz ön görüşme için hemen arayın.",
+      "Profesyonel avukatlık hizmeti. Ücretsiz ön görüşme için hemen arayın.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     google: "google-site-verification-code",
   },
   alternates: {
-    canonical: "https://ttkhukuk.com",
+    canonical: "https://bucakhukuk.com",
   },
 };
 
@@ -92,15 +92,15 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  name: "TTK Hukuk Bürosu",
-  alternateName: "Av. Tahir Talha Kahraman Hukuk Bürosu",
+  name: "Buçak Hukuk Bürosu",
+  alternateName: "Av. Mehmet Burak Buçak Hukuk Bürosu",
   description:
     "Ceza, ticaret, aile ve iş hukuku alanlarında profesyonel avukatlık ve hukuki danışmanlık hizmeti.",
-  url: "https://ttkhukuk.com",
-  logo: "https://ttkhukuk.com/logo.png",
-  image: "https://ttkhukuk.com/og-image.jpg",
-  telephone: "+905557269903",
-  email: "info@ttkhukuk.com",
+  url: "https://bucakhukuk.com",
+  logo: "https://bucakhukuk.com/logo.png",
+  image: "https://bucakhukuk.com/og-image.jpg",
+  telephone: "+905551234567",
+  email: "info@bucakhukuk.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Merkez Mah. Adalet Cad. No:123 Kat:5 Daire:10",
@@ -135,7 +135,7 @@ const jsonLd = {
   },
   founder: {
     "@type": "Person",
-    name: "Av. Tahir Talha Kahraman",
+    name: "Av. Mehmet Burak Buçak",
     jobTitle: "Kurucu Avukat",
   },
   aggregateRating: {
@@ -146,10 +146,10 @@ const jsonLd = {
     worstRating: "1",
   },
   sameAs: [
-    "https://facebook.com/ttkhukuk",
-    "https://twitter.com/ttkhukuk",
-    "https://linkedin.com/company/ttkhukuk",
-    "https://instagram.com/ttkhukuk",
+    "https://facebook.com/bucakhukuk",
+    "https://twitter.com/bucakhukuk",
+    "https://linkedin.com/company/bucakhukuk",
+    "https://instagram.com/bucakhukuk",
   ],
 };
 
@@ -161,10 +161,22 @@ export default function RootLayout({
   return (
     <html lang="tr" className={`${inter.variable} ${playfair.variable}`}>
       <head>
+        {/* Preconnect for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        
+        {/* Favicon and PWA */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#0a1628" />
+        <meta name="color-scheme" content="light dark" />
+        
+        {/* Performance hints */}
+        <meta httpEquiv="x-dns-prefetch-control" content="on" />
+        
+        {/* Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -174,7 +186,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <WhatsAppButton />
+        <WhatsAppWrapper />
       </body>
     </html>
   );

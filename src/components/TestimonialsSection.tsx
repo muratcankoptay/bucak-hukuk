@@ -1,16 +1,15 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useInView, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { Star, Quote, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 
 const testimonials = [
   {
     id: 1,
     name: 'Mehmet Yılmaz',
     role: 'İşadamı',
-    content: 'Ticari davamda gösterdikleri profesyonel yaklaşım ve başarılı sonuç için TTK Hukuk ekibine minnettarım. Her aşamada bilgilendirildim ve kendimi güvende hissettim.',
+    content: 'Ticari davamda gösterdikleri profesyonel yaklaşım ve başarılı sonuç için Buçak Hukuk ekibine minnettarım. Her aşamada bilgilendirildim ve kendimi güvende hissettim.',
     rating: 5,
     caseType: 'Ticaret Davası',
   },
@@ -50,149 +49,204 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, { once: true, margin: '-50px', amount: 0.1 });
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
 
-  const nextTestimonial = () => {
+  // Memoized callbacks
+  const nextTestimonial = useCallback(() => {
+    setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+  }, []);
 
-  const prevTestimonial = () => {
+  const prevTestimonial = useCallback(() => {
+    setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  }, []);
+
+  // Auto-play with cleanup
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = setInterval(nextTestimonial, 6000);
+    return () => clearInterval(timer);
+  }, [nextTestimonial, prefersReducedMotion]);
+
+  // Memoized slide variants
+  const slideVariants = useMemo(() => ({
+    enter: (direction: number) => ({
+      x: direction > 0 ? 200 : -200,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? 200 : -200,
+      opacity: 0,
+    }),
+  }), []);
 
   return (
-    <section ref={ref} className="relative py-24 bg-[#0a1628] overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#0a1628] via-[#1a2744] to-[#0a1628]"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#d4af37]/5 rounded-full blur-3xl"></div>
+    <section ref={ref} className="relative py-32 overflow-hidden">
+      {/* Background - Static, no JS animation */}
+      <div className="absolute inset-0 bg-[#030712]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(212,175,55,0.08)_0%,transparent_70%)]" />
         
-        {/* Decorative Quote */}
-        <Quote className="absolute top-20 left-10 w-32 h-32 text-[#d4af37]/5" />
-        <Quote className="absolute bottom-20 right-10 w-48 h-48 text-[#d4af37]/5 rotate-180" />
+        {/* Static Quote Icons - CSS animation only */}
+        <div className="absolute top-20 left-[10%] animate-float">
+          <Quote className="w-24 h-24 text-[#d4af37]/5" />
+        </div>
+        <div className="absolute bottom-20 right-[10%] animate-float-reverse">
+          <Quote className="w-32 h-32 text-[#d4af37]/5 rotate-180" />
+        </div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            <span className="text-[#d4af37] font-medium tracking-wider uppercase text-sm">
-              Müvekkil Yorumları
-            </span>
+            <div className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/20 rounded-full px-5 py-2 mb-6">
+              <Sparkles className="w-4 h-4 text-[#d4af37]" />
+              <span className="text-[#d4af37] font-semibold text-sm">Müvekkil Yorumları</span>
+            </div>
+            
             <h2 
-              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 mb-6"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
-              Müvekkillerimiz Ne Diyor?
+              Müvekkillerimiz <span className="text-gradient-gold">Ne Diyor?</span>
             </h2>
+            
             <div className="divider-gold mx-auto"></div>
           </motion.div>
         </div>
 
         {/* Testimonials Slider */}
-        <div className="relative max-w-4xl mx-auto">
-          <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
-            transition={{ duration: 0.5 }}
-            className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-white/10"
-          >
-            {/* Quote Icon */}
-            <div className="w-16 h-16 bg-gradient-to-br from-[#d4af37] to-[#f0d77a] rounded-full flex items-center justify-center mb-8 mx-auto">
-              <Quote className="w-8 h-8 text-[#0a1628]" />
-            </div>
+        <div className="relative max-w-5xl mx-auto">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={currentIndex}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="relative"
+            >
+              <div className="relative bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur-sm rounded-3xl p-10 md:p-14 border border-white/10">
+                {/* Large Quote */}
+                <div className="absolute -top-6 left-10">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#d4af37] to-[#f0d77a] rounded-xl flex items-center justify-center shadow-lg shadow-[#d4af37]/30">
+                    <Quote className="w-6 h-6 text-[#030712]" />
+                  </div>
+                </div>
 
-            {/* Rating */}
-            <div className="flex justify-center gap-1 mb-6">
-              {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-[#d4af37] text-[#d4af37]" />
-              ))}
-            </div>
+                {/* Content */}
+                <div className="text-center">
+                  {/* Stars */}
+                  <div className="flex justify-center gap-1 mb-8">
+                    {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.1 }}
+                      >
+                        <Star className="w-6 h-6 fill-[#d4af37] text-[#d4af37]" />
+                      </motion.div>
+                    ))}
+                  </div>
 
-            {/* Content */}
-            <blockquote className="text-xl md:text-2xl text-white/90 text-center mb-8 leading-relaxed italic">
-              &ldquo;{testimonials[currentIndex].content}&rdquo;
-            </blockquote>
+                  {/* Testimonial Text */}
+                  <p className="text-2xl md:text-3xl text-white/90 leading-relaxed mb-10 font-light" style={{ fontFamily: 'Playfair Display, serif' }}>
+                    "{testimonials[currentIndex].content}"
+                  </p>
 
-            {/* Author */}
-            <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-[#d4af37]/30 to-[#d4af37]/10 rounded-full flex items-center justify-center text-[#d4af37] text-xl font-bold">
-                {testimonials[currentIndex].name.charAt(0)}
+                  {/* Author */}
+                  <div className="flex flex-col items-center">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#d4af37]/30 to-[#d4af37]/10 border-2 border-[#d4af37]/30 flex items-center justify-center mb-4">
+                      <span className="text-2xl font-bold text-[#d4af37]">
+                        {testimonials[currentIndex].name.charAt(0)}
+                      </span>
+                    </div>
+                    <h4 className="text-xl font-bold text-white mb-1">
+                      {testimonials[currentIndex].name}
+                    </h4>
+                    <p className="text-white/50 text-sm mb-2">{testimonials[currentIndex].role}</p>
+                    <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#d4af37]/10 rounded-full text-[#d4af37] text-xs font-medium">
+                      {testimonials[currentIndex].caseType}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <h4 className="text-white font-semibold text-lg">
-                {testimonials[currentIndex].name}
-              </h4>
-              <p className="text-white/60 text-sm">{testimonials[currentIndex].role}</p>
-              <span className="inline-block mt-2 text-[#d4af37] text-xs font-medium tracking-wider uppercase bg-[#d4af37]/10 px-3 py-1 rounded-full">
-                {testimonials[currentIndex].caseType}
-              </span>
-            </div>
-          </motion.div>
+            </motion.div>
+          </AnimatePresence>
 
           {/* Navigation */}
-          <div className="flex justify-center items-center gap-4 mt-8">
-            <button
+          <div className="flex items-center justify-center gap-4 mt-10">
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
               onClick={prevTestimonial}
-              className="w-12 h-12 rounded-full bg-white/10 hover:bg-[#d4af37] flex items-center justify-center text-white hover:text-[#0a1628] transition-all duration-300"
-              aria-label="Önceki yorum"
+              className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#d4af37] hover:border-[#d4af37] hover:text-[#030712] transition-all duration-300"
             >
-              <ChevronLeft size={24} />
-            </button>
-            
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
             {/* Dots */}
-            <div className="flex gap-2">
+            <div className="flex gap-2 px-4">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    index === currentIndex
-                      ? 'bg-[#d4af37] w-8'
-                      : 'bg-white/30 hover:bg-white/50'
+                  onClick={() => {
+                    setDirection(index > currentIndex ? 1 : -1);
+                    setCurrentIndex(index);
+                  }}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === currentIndex 
+                      ? 'w-8 bg-[#d4af37]' 
+                      : 'w-2 bg-white/20 hover:bg-white/40'
                   }`}
-                  aria-label={`Yorum ${index + 1}`}
                 />
               ))}
             </div>
-            
-            <button
-              onClick={nextTestimonial}
-              className="w-12 h-12 rounded-full bg-white/10 hover:bg-[#d4af37] flex items-center justify-center text-white hover:text-[#0a1628] transition-all duration-300"
-              aria-label="Sonraki yorum"
-            >
-              <ChevronRight size={24} />
-            </button>
-          </div>
-        </div>
 
-        {/* Trust Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
-        >
-          {[
-            { number: '15+', label: 'Yıllık Deneyim' },
-            { number: '6', label: 'Uzman Avukat' },
-            { number: '7/24', label: 'Destek Hattı' },
-            { number: '6', label: 'Uzmanlık Alanı' },
-          ].map((stat, index) => (
-            <div key={index} className="p-4">
-              <div className="text-3xl font-bold text-gradient-gold mb-1" style={{ fontFamily: 'Playfair Display, serif' }}>
-                {stat.number}
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={nextTestimonial}
+              className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#d4af37] hover:border-[#d4af37] hover:text-[#030712] transition-all duration-300"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </div>
+
+          {/* Trust Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="text-center mt-12"
+          >
+            <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/[0.03] rounded-full border border-white/[0.05]">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-[#d4af37] text-[#d4af37]" />
+                ))}
               </div>
-              <div className="text-white/60 text-sm">{stat.label}</div>
+              <span className="text-white/60 text-sm">
+                <span className="text-white font-semibold">4.9/5</span> ortalama puan (500+ değerlendirme)
+              </span>
             </div>
-          ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

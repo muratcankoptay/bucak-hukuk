@@ -111,7 +111,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-        <span className="font-bold text-lg">TTK Admin</span>
+        <span className="font-bold text-lg">Buçak Admin</span>
         <div className="w-6" />
       </div>
 
@@ -135,7 +135,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
           {sidebarOpen && (
             <Link href="/admin" className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-[#d4af37] rounded-lg flex items-center justify-center">
-                <span className="text-[#0a1628] font-bold text-sm">TTK</span>
+                <span className="text-[#0a1628] font-bold text-sm">BH</span>
               </div>
               <span className="font-bold text-lg">Admin Panel</span>
             </Link>

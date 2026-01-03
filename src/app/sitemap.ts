@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ttkhukuk.com';
+  const baseUrl = 'https://bucakhukuk.com';
 
   // Ana sayfalar
   const staticPages = [

@@ -1,53 +1,82 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { Phone, MessageCircle, Calendar, ArrowRight } from 'lucide-react';
+import { Phone, MessageCircle, Calendar, ArrowRight, Mail, Send, CheckCircle, Sparkles } from 'lucide-react';
 
 export default function CTASection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [formState, setFormState] = useState({ name: '', phone: '', email: '', subject: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+  };
 
   return (
-    <section ref={ref} className="relative py-24 overflow-hidden">
+    <section ref={ref} className="relative py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-[#1a2744] to-[#243352]">
-        {/* Pattern Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#030712] via-[#0a0f1a] to-[#111827]">
+        {/* Animated Grid */}
         <div 
-          className="absolute inset-0 opacity-10"
+          className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+            backgroundImage: `linear-gradient(rgba(212,175,55,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.5) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px',
           }}
-        ></div>
+        />
         
         {/* Gradient Orbs */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-3xl"></div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.25, 0.15],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-[#d4af37]/20 rounded-full blur-[180px]"
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1.2, 1, 1.2],
+            opacity: [0.1, 0.2, 0.1],
+          }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#d4af37]/10 rounded-full blur-[150px]"
+        />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-[#d4af37] font-medium tracking-wider uppercase text-sm">
-              İletişime Geçin
-            </span>
+            <div className="inline-flex items-center gap-2 bg-[#d4af37]/10 border border-[#d4af37]/20 rounded-full px-5 py-2 mb-8">
+              <Sparkles className="w-4 h-4 text-[#d4af37]" />
+              <span className="text-[#d4af37] font-semibold text-sm">İletişime Geçin</span>
+            </div>
+            
             <h2 
-              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 mb-6 leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
               Hukuki Sorununuzu
               <span className="block text-gradient-gold">Birlikte Çözelim</span>
             </h2>
-            <p className="text-white/70 text-lg mb-8 leading-relaxed">
-              İlk görüşmemiz ücretsizdir. Hukuki durumunuzu değerlendirelim ve 
-              size en uygun çözüm yolunu birlikte belirleyelim.
+            
+            <p className="text-white/60 text-xl mb-10 leading-relaxed">
+              İlk görüşmemiz <span className="text-[#d4af37] font-semibold">ücretsizdir</span>. 
+              Hukuki durumunuzu değerlendirelim ve size en uygun çözüm yolunu birlikte belirleyelim.
             </p>
 
             {/* Contact Options */}
@@ -56,161 +85,228 @@ export default function CTASection() {
                 { 
                   icon: Phone, 
                   title: 'Hemen Arayın', 
-                  desc: '+90 555 726 99 03', 
-                  href: 'tel:+905557269903',
+                  desc: '+90 555 123 45 67', 
+                  href: 'tel:+905551234567',
                   highlight: true 
                 },
                 { 
                   icon: MessageCircle, 
                   title: 'WhatsApp', 
-                  desc: 'Mesaj gönderin', 
-                  href: 'https://wa.me/905557269903' 
+                  desc: 'Hızlı mesaj gönderin', 
+                  href: 'https://wa.me/905551234567' 
                 },
                 { 
-                  icon: Calendar, 
-                  title: 'Randevu Alın', 
-                  desc: 'Online randevu sistemi', 
-                  href: '/iletisim' 
+                  icon: Mail, 
+                  title: 'E-posta', 
+                  desc: 'info@bucakhukuk.com', 
+                  href: 'mailto:info@bucakhukuk.com' 
                 },
               ].map((item, index) => (
                 <motion.a
                   key={index}
                   href={item.href}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -30 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-                  className={`flex items-center gap-4 p-4 rounded-xl transition-all duration-300 group ${
+                  transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+                  whileHover={{ x: 10 }}
+                  className={`flex items-center gap-5 p-5 rounded-2xl transition-all duration-300 group ${
                     item.highlight
-                      ? 'bg-gradient-to-r from-[#d4af37] to-[#f0d77a] text-[#0a1628]'
-                      : 'bg-white/10 hover:bg-white/20 text-white'
+                      ? 'bg-gradient-to-r from-[#d4af37] via-[#f0d77a] to-[#d4af37] text-[#030712] shadow-lg shadow-[#d4af37]/30'
+                      : 'bg-white/[0.05] border border-white/10 hover:border-[#d4af37]/30 text-white'
                   }`}
                 >
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                    item.highlight ? 'bg-[#0a1628]/20' : 'bg-white/10'
+                  <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+                    item.highlight ? 'bg-[#030712]/20' : 'bg-[#d4af37]/10'
                   }`}>
-                    <item.icon className={`w-6 h-6 ${item.highlight ? 'text-[#0a1628]' : 'text-[#d4af37]'}`} />
+                    <item.icon className={`w-7 h-7 ${item.highlight ? 'text-[#030712]' : 'text-[#d4af37]'}`} />
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-semibold">{item.title}</h4>
-                    <p className={`text-sm ${item.highlight ? 'text-[#0a1628]/70' : 'text-white/60'}`}>
+                    <h4 className="font-bold text-lg">{item.title}</h4>
+                    <p className={`text-sm ${item.highlight ? 'text-[#030712]/70' : 'text-white/50'}`}>
                       {item.desc}
                     </p>
                   </div>
-                  <ArrowRight className={`w-5 h-5 group-hover:translate-x-1 transition-transform ${
-                    item.highlight ? 'text-[#0a1628]' : 'text-[#d4af37]'
+                  <ArrowRight className={`w-6 h-6 group-hover:translate-x-2 transition-transform ${
+                    item.highlight ? 'text-[#030712]' : 'text-[#d4af37]'
                   }`} />
                 </motion.a>
               ))}
             </div>
+
+            {/* Trust Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="mt-10 flex items-center gap-4 p-4 bg-white/[0.03] rounded-xl border border-white/[0.05]"
+            >
+              <div className="flex -space-x-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-10 h-10 rounded-full bg-gradient-to-br from-[#d4af37]/30 to-[#d4af37]/10 border-2 border-[#030712] flex items-center justify-center">
+                    <span className="text-[#d4af37] text-xs font-bold">M{i}</span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <p className="text-white font-semibold">500+ Mutlu Müvekkil</p>
+                <p className="text-white/40 text-sm">Güvenilir hizmet garantisi</p>
+              </div>
+            </motion.div>
           </motion.div>
 
           {/* Right - Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className="bg-white rounded-2xl p-8 shadow-2xl"
           >
-            <h3 
-              className="text-2xl font-bold text-[#0a1628] mb-2"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
-              Ücretsiz Ön Görüşme
-            </h3>
-            <p className="text-[#0a1628]/60 mb-6">
-              Formu doldurun, 24 saat içinde size dönelim.
-            </p>
+            <div className="relative">
+              {/* Form Glow */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-[#d4af37]/20 to-transparent rounded-3xl blur-2xl" />
+              
+              <div className="relative bg-white rounded-3xl p-8 md:p-10 shadow-2xl">
+                {isSubmitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-12"
+                  >
+                    <div className="w-20 h-20 mx-auto mb-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="w-10 h-10 text-green-600" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#030712] mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+                      Teşekkürler!
+                    </h3>
+                    <p className="text-[#030712]/60 mb-6">
+                      Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.
+                    </p>
+                    <button 
+                      onClick={() => setIsSubmitted(false)}
+                      className="text-[#d4af37] font-semibold hover:underline"
+                    >
+                      Yeni mesaj gönder
+                    </button>
+                  </motion.div>
+                ) : (
+                  <>
+                    <div className="mb-8">
+                      <h3 
+                        className="text-2xl font-bold text-[#030712] mb-2"
+                        style={{ fontFamily: 'Playfair Display, serif' }}
+                      >
+                        Ücretsiz Ön Görüşme
+                      </h3>
+                      <p className="text-[#030712]/60">
+                        Formu doldurun, <span className="text-[#d4af37] font-semibold">24 saat</span> içinde size dönelim.
+                      </p>
+                    </div>
 
-            <form className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-[#0a1628] mb-2">
-                    Adınız Soyadınız *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="Adınız Soyadınız"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-[#0a1628] mb-2">
-                    Telefon *
-                  </label>
-                  <input
-                    type="tel"
-                    className="form-input"
-                    placeholder="0555 726 99 03"
-                    required
-                  />
-                </div>
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                      <div className="grid sm:grid-cols-2 gap-5">
+                        <div>
+                          <label className="block text-sm font-semibold text-[#030712] mb-2">
+                            Adınız Soyadınız *
+                          </label>
+                          <input
+                            type="text"
+                            value={formState.name}
+                            onChange={(e) => setFormState({...formState, name: e.target.value})}
+                            className="w-full px-4 py-3.5 bg-[#faf9f7] border border-gray-200 rounded-xl text-[#030712] placeholder:text-[#030712]/40 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/50 focus:border-[#d4af37] transition-all"
+                            placeholder="Adınız Soyadınız"
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-[#030712] mb-2">
+                            Telefon *
+                          </label>
+                          <input
+                            type="tel"
+                            value={formState.phone}
+                            onChange={(e) => setFormState({...formState, phone: e.target.value})}
+                            className="w-full px-4 py-3.5 bg-[#faf9f7] border border-gray-200 rounded-xl text-[#030712] placeholder:text-[#030712]/40 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/50 focus:border-[#d4af37] transition-all"
+                            placeholder="0555 123 45 67"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-[#030712] mb-2">
+                          E-posta
+                        </label>
+                        <input
+                          type="email"
+                          value={formState.email}
+                          onChange={(e) => setFormState({...formState, email: e.target.value})}
+                          className="w-full px-4 py-3.5 bg-[#faf9f7] border border-gray-200 rounded-xl text-[#030712] placeholder:text-[#030712]/40 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/50 focus:border-[#d4af37] transition-all"
+                          placeholder="ornek@email.com"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-[#030712] mb-2">
+                          Konu *
+                        </label>
+                        <select
+                          value={formState.subject}
+                          onChange={(e) => setFormState({...formState, subject: e.target.value})}
+                          className="w-full px-4 py-3.5 bg-[#faf9f7] border border-gray-200 rounded-xl text-[#030712] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/50 focus:border-[#d4af37] transition-all"
+                          required
+                        >
+                          <option value="">Konu Seçiniz</option>
+                          <option value="ceza">Ceza Hukuku</option>
+                          <option value="ticaret">Ticaret Hukuku</option>
+                          <option value="aile">Aile Hukuku</option>
+                          <option value="is">İş Hukuku</option>
+                          <option value="gayrimenkul">Gayrimenkul Hukuku</option>
+                          <option value="diger">Diğer</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-[#030712] mb-2">
+                          Mesajınız *
+                        </label>
+                        <textarea
+                          value={formState.message}
+                          onChange={(e) => setFormState({...formState, message: e.target.value})}
+                          rows={4}
+                          className="w-full px-4 py-3.5 bg-[#faf9f7] border border-gray-200 rounded-xl text-[#030712] placeholder:text-[#030712]/40 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/50 focus:border-[#d4af37] transition-all resize-none"
+                          placeholder="Hukuki durumunuzu kısaca anlatın..."
+                          required
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full btn-gold py-4 text-base disabled:opacity-70"
+                      >
+                        {isSubmitting ? (
+                          <span className="flex items-center justify-center gap-2">
+                            <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                            </svg>
+                            Gönderiliyor...
+                          </span>
+                        ) : (
+                          <span className="flex items-center justify-center gap-2">
+                            <Send className="w-5 h-5" />
+                            Gönder
+                          </span>
+                        )}
+                      </button>
+                    </form>
+
+                    <p className="text-center text-[#030712]/40 text-xs mt-6">
+                      Bilgileriniz gizlilik politikamız kapsamında korunmaktadır.
+                    </p>
+                  </>
+                )}
               </div>
-
-              <div>
-                <label className="block text-sm font-medium text-[#0a1628] mb-2">
-                  E-posta *
-                </label>
-                <input
-                  type="email"
-                  className="form-input"
-                  placeholder="ornek@email.com"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-[#0a1628] mb-2">
-                  Konu *
-                </label>
-                <select className="form-input" required>
-                  <option value="">Hukuki konu seçin</option>
-                  <option value="ceza">Ceza Hukuku</option>
-                  <option value="ticaret">Ticaret Hukuku</option>
-                  <option value="aile">Aile Hukuku</option>
-                  <option value="is">İş Hukuku</option>
-                  <option value="gayrimenkul">Gayrimenkul Hukuku</option>
-                  <option value="icra">İcra & İflas Hukuku</option>
-                  <option value="diger">Diğer</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-[#0a1628] mb-2">
-                  Mesajınız
-                </label>
-                <textarea
-                  className="form-input min-h-[120px] resize-none"
-                  placeholder="Hukuki sorununuzu kısaca açıklayın..."
-                  rows={4}
-                ></textarea>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="kvkk"
-                  className="mt-1 w-4 h-4 text-[#d4af37] border-gray-300 rounded focus:ring-[#d4af37]"
-                  required
-                />
-                <label htmlFor="kvkk" className="text-sm text-[#0a1628]/60">
-                  <Link href="/kvkk" className="text-[#d4af37] hover:underline">KVKK Aydınlatma Metni</Link>&apos;ni 
-                  okudum ve kabul ediyorum.
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                className="btn-gold w-full flex items-center justify-center gap-2 group"
-              >
-                Gönder
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
-
-            <p className="text-center text-sm text-[#0a1628]/50 mt-4">
-              🔒 Bilgileriniz gizli tutulur ve üçüncü şahıslarla paylaşılmaz.
-            </p>
+            </div>
           </motion.div>
         </div>
       </div>

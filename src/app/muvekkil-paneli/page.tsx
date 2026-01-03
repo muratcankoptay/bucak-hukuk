@@ -17,7 +17,7 @@ import {
 import Link from 'next/link'
 
 export default function MuvekkilPaneliPage() {
-  const PANEL_URL = 'https://muvekkil.ttkhukuk.com/login'
+  const PANEL_URL = 'https://muvekkil.bucakhukuk.com/login'
   const [countdown, setCountdown] = useState(5)
   const [autoRedirect, setAutoRedirect] = useState(true)
 
@@ -284,18 +284,18 @@ export default function MuvekkilPaneliPage() {
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-4">
             <a
-              href="tel:+905557269903"
+              href="tel:+905551234567"
               className="bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-medium hover:bg-white hover:text-[#0a1628] transition-all duration-300 flex items-center justify-center gap-3 border border-white/20"
             >
               <Phone className="w-5 h-5" />
-              +90 555 726 99 03
+              +90 555 123 45 67
             </a>
             <a
-              href="mailto:info@ttkhukuk.com"
+              href="mailto:info@bucakhukuk.com"
               className="bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-medium hover:bg-white hover:text-[#0a1628] transition-all duration-300 flex items-center justify-center gap-3 border border-white/20"
             >
               <Mail className="w-5 h-5" />
-              info@ttkhukuk.com
+              info@bucakhukuk.com
             </a>
           </div>
         </div>

@@ -937,10 +937,10 @@ export default function HesaplamaAraclariPage() {
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+905557269903"
+                href="tel:+905551234567"
                 className="btn-outline text-white border-white/30 hover:border-[#d4af37] hover:text-[#d4af37] hover:bg-transparent inline-flex items-center justify-center gap-2"
               >
-                +90 555 726 99 03
+                +90 555 123 45 67
               </a>
             </div>
           </motion.div>

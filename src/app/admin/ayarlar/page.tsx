@@ -321,7 +321,7 @@ export default function SettingsPage() {
                   <p className="text-blue-600 text-lg truncate">
                     {formData.seo.defaultMetaTitle || formData.siteName}
                   </p>
-                  <p className="text-green-700 text-sm">ttkhukuk.com</p>
+                  <p className="text-green-700 text-sm">bucakhukuk.com</p>
                   <p className="text-gray-600 text-sm mt-1 line-clamp-2">
                     {formData.seo.defaultMetaDescription || formData.siteDescription}
                   </p>

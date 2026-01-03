@@ -16,9 +16,9 @@ const contactInfo = [
   {
     icon: Mail,
     title: 'E-posta',
-    content: 'info@ttkhukuk.com',
+    content: 'info@bucakhukuk.com',
     subContent: 'En kısa sürede dönüş',
-    href: 'mailto:info@ttkhukuk.com',
+    href: 'mailto:info@bucakhukuk.com',
   },
   {
     icon: MapPin,

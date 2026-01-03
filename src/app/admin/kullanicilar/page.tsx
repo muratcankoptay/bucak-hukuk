@@ -24,7 +24,7 @@ const DEMO_USERS = [
   {
     id: '1',
     name: 'Admin Kullanıcı',
-    email: 'admin@ttkhukuk.com',
+    email: 'admin@bucakhukuk.com',
     role: 'admin' as const,
     createdAt: '2024-01-01T00:00:00Z',
     lastLogin: '2025-01-14T10:30:00Z'
@@ -32,7 +32,7 @@ const DEMO_USERS = [
   {
     id: '2',
     name: 'Editör Kullanıcı',
-    email: 'editor@ttkhukuk.com',
+    email: 'editor@bucakhukuk.com',
     role: 'editor' as const,
     createdAt: '2024-06-15T00:00:00Z',
     lastLogin: '2025-01-13T14:20:00Z'
@@ -333,7 +333,7 @@ export default function UsersPage() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="ornek@ttkhukuk.com"
+                    placeholder="ornek@bucakhukuk.com"
                     className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#d4af37] transition-colors ${
                       errors.email ? 'border-red-500' : 'border-gray-200'
                     }`}

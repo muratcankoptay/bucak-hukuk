@@ -20,8 +20,8 @@ const AdminAuthContext = createContext<AdminAuthContextType | undefined>(undefin
 
 // Demo kullanıcılar (gerçek uygulamada backend'den gelir)
 const DEMO_USERS = [
-  { email: 'admin@ttkhukuk.com', password: 'admin123', name: 'Admin', role: 'admin' as const },
-  { email: 'editor@ttkhukuk.com', password: 'editor123', name: 'Editör', role: 'editor' as const }
+  { email: 'admin@bucakhukuk.com', password: 'admin123', name: 'Admin', role: 'admin' as const },
+  { email: 'editor@bucakhukuk.com', password: 'editor123', name: 'Editör', role: 'editor' as const }
 ]
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {

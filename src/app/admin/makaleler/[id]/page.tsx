@@ -486,7 +486,7 @@ export default function EditArticlePage() {
                     {formData.seo.metaTitle || formData.title || 'Sayfa Başlığı'}
                   </p>
                   <p className="text-green-700 text-sm">
-                    ttkhukuk.com/blog/{formData.slug || 'sayfa-url'}
+                    bucakhukuk.com/blog/{formData.slug || 'sayfa-url'}
                   </p>
                   <p className="text-gray-600 text-sm mt-1 line-clamp-2">
                     {formData.seo.metaDescription || formData.excerpt || 'Sayfa açıklaması...'}

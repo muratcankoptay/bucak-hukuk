@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://ttkhukuk.com/sitemap.xml',
+    sitemap: 'https://bucakhukuk.com/sitemap.xml',
   };
 }

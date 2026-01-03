@@ -9,9 +9,9 @@ import { Scale, Award, BookOpen, Users, Target, Heart, Shield, ArrowRight } from
 const timeline = [
   { year: '2010', title: 'Meslek Başlangıcı', desc: 'İstanbul Barosu\'na kayıt' },
   { year: '2013', title: 'Uzmanlaşma', desc: 'Ceza hukuku alanında uzmanlaşma' },
-  { year: '2016', title: 'TTK Hukuk', desc: 'Büronun kuruluşu' },
-  { year: '2020', title: 'Genişleme', desc: 'Ekip ve hizmet alanı genişlemesi' },
-  { year: '2024', title: 'Büyüme', desc: 'Yeni uzmanlık alanları eklendi' },
+  { year: '2020', title: 'Buçak Hukuk', desc: 'Büronun kuruluşu' },
+  { year: '2023', title: 'Genişleme', desc: 'Ekip ve hizmet alanı genişlemesi' },
+  { year: '2025', title: 'Büyüme', desc: 'Yeni uzmanlık alanları eklendi' },
 ];
 
 const values = [
@@ -67,7 +67,7 @@ export default function HakkimizdaPage() {
               <span className="block text-gradient-gold">Güvenilir Hizmet</span>
             </h1>
             <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              TTK Hukuk Bürosu olarak, müvekkillerimize en yüksek standartlarda 
+              Buçak Hukuk Bürosu olarak, müvekkillerimize en yüksek standartlarda 
               hukuki danışmanlık ve avukatlık hizmeti sunuyoruz.
             </p>
           </motion.div>
@@ -93,7 +93,7 @@ export default function HakkimizdaPage() {
                         <Scale className="w-16 h-16 text-[#0a1628]" />
                       </div>
                       <h3 className="text-white text-2xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
-                        Av. Tahir Talha Kahraman
+                        Av. Mehmet Burak Buçak
                       </h3>
                       <p className="text-[#d4af37]">Kurucu Ortak</p>
                       <div className="mt-6 space-y-2 text-white/60 text-sm">
@@ -136,7 +136,7 @@ export default function HakkimizdaPage() {
               
               <div className="space-y-6 text-[#0a1628]/70 mt-6">
                 <p>
-                  TTK Hukuk Bürosu, Av. Tahir Talha Kahraman tarafından 2016 yılında 
+                  Buçak Hukuk Bürosu, Av. Mehmet Burak Buçak tarafından 
                   İstanbul&apos;da kurulmuştur. Büromuz, kuruluşundan bu yana müvekkillerine 
                   ceza hukuku, ticaret hukuku, aile hukuku ve iş hukuku başta olmak 
                   üzere pek çok alanda kapsamlı hukuki hizmet sunmaktadır.

@@ -232,7 +232,7 @@ export default function HizmetlerimizPage() {
               className="text-3xl md:text-4xl font-bold text-white mt-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
-              TTK Hukuk&apos;u Tercih Edin
+              Buçak Hukuk&apos;u Tercih Edin
             </h2>
             <div className="divider-gold mx-auto mt-4"></div>
           </div>
@@ -287,10 +287,10 @@ export default function HizmetlerimizPage() {
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+905557269903"
+                href="tel:+905551234567"
                 className="btn-outline text-[#0a1628] border-[#0a1628] hover:bg-[#0a1628] hover:text-white inline-flex items-center justify-center gap-2"
               >
-                +90 555 726 99 03
+                +90 555 123 45 67
               </a>
             </div>
           </motion.div>

@@ -16,7 +16,7 @@ const DEMO_USERS = [
   {
     id: '1',
     name: 'Admin Kullanıcı',
-    email: 'admin@ttkhukuk.com',
+    email: 'admin@bucakhukuk.com',
     password: 'admin123',
     role: 'admin' as const,
     avatar: '/team/admin.jpg'
@@ -24,7 +24,7 @@ const DEMO_USERS = [
   {
     id: '2',
     name: 'Editör Kullanıcı',
-    email: 'editor@ttkhukuk.com',
+    email: 'editor@bucakhukuk.com',
     password: 'editor123',
     role: 'editor' as const,
     avatar: '/team/editor.jpg'

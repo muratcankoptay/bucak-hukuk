@@ -17,18 +17,18 @@ import {
 
 const team = [
   {
-    name: 'Av. Tahir Talha Kahraman',
+    name: 'Av. Mehmet Burak Buçak',
     role: 'Kurucu Ortak',
     title: 'Ağır Ceza & Ticaret Hukuku Uzmanı',
-    image: '/team/tahir-kahraman.png',
-    bio: '15 yılı aşkın deneyimiyle ceza ve ticaret hukuku alanında uzmanlaşmış olan Av. Tahir Talha Kahraman, TTK Hukuk Bürosu\'nun kurucusudur. İstanbul Üniversitesi Hukuk Fakültesi mezunudur.',
+    image: '/team/mehmet-bucak.png',
+    bio: 'Ceza ve ticaret hukuku alanında uzmanlaşmış olan Av. Mehmet Burak Buçak, Buçak Hukuk Bürosu\'nun kurucusudur. İstanbul Üniversitesi Hukuk Fakültesi mezunudur.',
     education: [
-      'İstanbul Üniversitesi Hukuk Fakültesi (2006-2010)',
-      'Ceza Hukuku Yüksek Lisans (2012-2014)',
+      'İstanbul Üniversitesi Hukuk Fakültesi',
+      'Ceza Hukuku Yüksek Lisans',
     ],
     expertise: ['Ağır Ceza Davaları', 'Ticari Uyuşmazlıklar', 'Şirket Hukuku', 'İcra & İflas'],
-    experience: '15+ Yıl',
-    email: 'tahir.kahraman@ttkhukuk.com',
+    experience: 'Deneyimli',
+    email: 'mehmet.bucak@bucakhukuk.com',
     linkedin: '#',
     featured: true,
   },
@@ -43,7 +43,7 @@ const team = [
     ],
     expertise: ['Boşanma Davaları', 'Velayet', 'Nafaka', 'Mal Paylaşımı'],
     experience: '10 Yıl',
-    email: 'elif.yildirim@ttkhukuk.com',
+    email: 'elif.yildirim@bucakhukuk.com',
     linkedin: '#',
     featured: false,
   },
@@ -58,7 +58,7 @@ const team = [
     ],
     expertise: ['İşe İade Davaları', 'Tazminat Davaları', 'İş Kazaları', 'Toplu Sözleşme'],
     experience: '12 Yıl',
-    email: 'mehmet.aksoy@ttkhukuk.com',
+    email: 'mehmet.aksoy@bucakhukuk.com',
     linkedin: '#',
     featured: false,
   },
@@ -73,7 +73,7 @@ const team = [
     ],
     expertise: ['Tapu İşlemleri', 'Kira Davaları', 'İmar Hukuku', 'Kat Mülkiyeti'],
     experience: '6 Yıl',
-    email: 'zeynep.kara@ttkhukuk.com',
+    email: 'zeynep.kara@bucakhukuk.com',
     linkedin: '#',
     featured: false,
   },
@@ -88,7 +88,7 @@ const team = [
     ],
     expertise: ['İcra Takibi', 'İflas Davaları', 'Konkordato', 'Alacak Tahsili'],
     experience: '5 Yıl',
-    email: 'can.demir@ttkhukuk.com',
+    email: 'can.demir@bucakhukuk.com',
     linkedin: '#',
     featured: false,
   },
@@ -96,13 +96,13 @@ const team = [
     name: 'Stj. Av. Selin Öz',
     role: 'Stajyer Avukat',
     title: 'Genel Hukuk',
-    bio: 'Hukuk fakültesini üstün başarıyla tamamlayan Stj. Av. Selin Öz, TTK Hukuk Bürosu\'nda stajını sürdürmekte ve tüm alanlarda deneyim kazanmaktadır.',
+    bio: 'Hukuk fakültesini üstün başarıyla tamamlayan Stj. Av. Selin Öz, Buçak Hukuk Bürosu\'nda stajını sürdürmekte ve tüm alanlarda deneyim kazanmaktadır.',
     education: [
       'İstanbul Bilgi Üniversitesi Hukuk Fakültesi (2019-2023)',
     ],
     expertise: ['Araştırma', 'Dosya Takibi', 'Duruşma Hazırlığı'],
     experience: '1 Yıl',
-    email: 'selin.oz@ttkhukuk.com',
+    email: 'selin.oz@bucakhukuk.com',
     linkedin: '#',
     featured: false,
   },
@@ -319,7 +319,7 @@ export default function EkibimizPage() {
             &ldquo;Hukuk, toplumun temel taşıdır. Biz bu taşı her müvekkilimiz için 
             sağlam tutmak için buradayız.&rdquo;
           </blockquote>
-          <cite className="text-[#d4af37]">— Av. Tahir Talha Kahraman</cite>
+          <cite className="text-[#d4af37]">— Av. Mehmet Burak Buçak</cite>
         </div>
       </section>
 

@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
             className="inline-block"
           >
             <div className="w-20 h-20 bg-[#d4af37] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#d4af37]/30">
-              <span className="text-[#0a1628] font-bold text-2xl">TTK</span>
+              <span className="text-[#0a1628] font-bold text-2xl">BH</span>
             </div>
           </motion.div>
           <h1 className="text-3xl font-bold text-white mb-2">Admin Panel</h1>
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-colors"
-                  placeholder="admin@ttkhukuk.com"
+                  placeholder="admin@bucakhukuk.com"
                   required
                 />
               </div>
@@ -166,12 +166,12 @@ export default function AdminLoginPage() {
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 bg-white/5 rounded-lg">
                 <p className="text-[#d4af37] font-medium mb-1">Admin</p>
-                <p className="text-gray-300">admin@ttkhukuk.com</p>
+                <p className="text-gray-300">admin@bucakhukuk.com</p>
                 <p className="text-gray-400">admin123</p>
               </div>
               <div className="p-3 bg-white/5 rounded-lg">
                 <p className="text-[#d4af37] font-medium mb-1">Editör</p>
-                <p className="text-gray-300">editor@ttkhukuk.com</p>
+                <p className="text-gray-300">editor@bucakhukuk.com</p>
                 <p className="text-gray-400">editor123</p>
               </div>
             </div>
@@ -180,7 +180,7 @@ export default function AdminLoginPage() {
 
         {/* Footer */}
         <p className="text-center text-gray-500 text-sm mt-6">
-          © 2025 TTK Hukuk Bürosu. Tüm hakları saklıdır.
+          © 2025 Buçak Hukuk Bürosu. Tüm hakları saklıdır.
         </p>
       </motion.div>
     </div>

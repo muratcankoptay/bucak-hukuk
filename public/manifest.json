@@ -1,7 +1,7 @@
 {
-  "name": "TTK Hukuk Bürosu",
-  "short_name": "TTK Hukuk",
-  "description": "Av. Tahir Talha Kahraman - Profesyonel Avukatlık ve Hukuki Danışmanlık",
+  "name": "Buçak Hukuk Bürosu",
+  "short_name": "Buçak Hukuk",
+  "description": "Av. Mehmet Burak Buçak - Profesyonel Avukatlık ve Hukuki Danışmanlık",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a1628",

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Ekibimiz',
-  description: 'TTK Hukuk Bürosu avukat kadrosu. Av. Tahir Talha Kahraman ve deneyimli ekibimiz hakkında bilgi edinin. Ceza, ticaret, aile ve iş hukuku uzmanları.',
+  description: 'Buçak Hukuk Bürosu avukat kadrosu. Av. Mehmet Burak Buçak ve deneyimli ekibimiz hakkında bilgi edinin. Ceza, ticaret, aile ve iş hukuku uzmanları.',
   openGraph: {
-    title: 'Ekibimiz | TTK Hukuk Bürosu',
+    title: 'Ekibimiz | Buçak Hukuk Bürosu',
     description: 'Alanında uzman avukatlarımızla tanışın.',
   },
 };

@@ -88,14 +88,14 @@ export const DEMO_ARTICLES: Article[] = [
     coverImage: '/images/articles/bosanma.jpg',
     category: 'Aile Hukuku',
     tags: ['boşanma', 'aile hukuku', 'velayet', 'nafaka'],
-    author: 'Av. Tahir Talha Kahraman',
+    author: 'Av. Mehmet Burak Buçak',
     status: 'published',
     publishedAt: '2025-12-15T10:00:00Z',
     createdAt: '2025-12-10T08:00:00Z',
     updatedAt: '2025-12-15T10:00:00Z',
     views: 1250,
     seo: {
-      metaTitle: 'Boşanma Davası Süreci | TTK Hukuk',
+      metaTitle: 'Boşanma Davası Süreci | Buçak Hukuk',
       metaDescription: 'Boşanma davası açmadan önce bilmeniz gereken tüm detaylar.',
       keywords: ['boşanma davası', 'boşanma avukatı', 'istanbul boşanma']
     }
@@ -109,14 +109,14 @@ export const DEMO_ARTICLES: Article[] = [
     coverImage: '/images/articles/is-kazasi.jpg',
     category: 'İş Hukuku',
     tags: ['iş kazası', 'tazminat', 'işçi hakları'],
-    author: 'Av. Tahir Talha Kahraman',
+    author: 'Av. Mehmet Burak Buçak',
     status: 'published',
     publishedAt: '2025-12-20T14:00:00Z',
     createdAt: '2025-12-18T09:00:00Z',
     updatedAt: '2025-12-20T14:00:00Z',
     views: 890,
     seo: {
-      metaTitle: 'İş Kazası Tazminatı Hesaplama | TTK Hukuk',
+      metaTitle: 'İş Kazası Tazminatı Hesaplama | Buçak Hukuk',
       metaDescription: 'İş kazası tazminatı nasıl hesaplanır? Detaylı rehber.',
       keywords: ['iş kazası', 'tazminat hesaplama', 'işçi hakları']
     }
@@ -130,14 +130,14 @@ export const DEMO_ARTICLES: Article[] = [
     coverImage: '/images/articles/kidem.jpg',
     category: 'İş Hukuku',
     tags: ['kıdem tazminatı', 'işçi hakları', 'iş hukuku'],
-    author: 'Av. Tahir Talha Kahraman',
+    author: 'Av. Mehmet Burak Buçak',
     status: 'draft',
     publishedAt: null,
     createdAt: '2025-12-28T11:00:00Z',
     updatedAt: '2025-12-28T11:00:00Z',
     views: 0,
     seo: {
-      metaTitle: 'Kıdem Tazminatı Rehberi | TTK Hukuk',
+      metaTitle: 'Kıdem Tazminatı Rehberi | Buçak Hukuk',
       metaDescription: 'Kıdem tazminatı hakkında bilmeniz gereken her şey.',
       keywords: ['kıdem tazminatı', 'işten çıkma', 'tazminat hesaplama']
     }
@@ -145,21 +145,21 @@ export const DEMO_ARTICLES: Article[] = [
 ]
 
 export const DEMO_SETTINGS: SiteSettings = {
-  siteName: 'TTK Hukuk Bürosu',
-  siteDescription: 'Av. Tahir Talha Kahraman önderliğinde profesyonel hukuki danışmanlık',
-  contactEmail: 'info@ttkhukuk.com',
-  contactPhone: '+90 555 726 99 03',
+  siteName: 'Buçak Hukuk Bürosu',
+  siteDescription: 'Av. Mehmet Burak Buçak önderliğinde profesyonel hukuki danışmanlık',
+  contactEmail: 'info@bucakhukuk.com',
+  contactPhone: '+90 555 123 45 67',
   address: 'Levent, İstanbul',
   workingHours: 'Pazartesi - Cuma: 09:00 - 18:00',
   socialMedia: {
-    facebook: 'https://facebook.com/ttkhukuk',
-    twitter: 'https://twitter.com/ttkhukuk',
-    instagram: 'https://instagram.com/ttkhukuk',
-    linkedin: 'https://linkedin.com/company/ttkhukuk',
+    facebook: 'https://facebook.com/bucakhukuk',
+    twitter: 'https://twitter.com/bucakhukuk',
+    instagram: 'https://instagram.com/bucakhukuk',
+    linkedin: 'https://linkedin.com/company/bucakhukuk',
     youtube: ''
   },
   seo: {
-    defaultMetaTitle: 'TTK Hukuk Bürosu | İstanbul Avukat',
+    defaultMetaTitle: 'Buçak Hukuk Bürosu | İstanbul Avukat',
     defaultMetaDescription: 'Profesyonel hukuki danışmanlık hizmetleri',
     googleAnalyticsId: 'G-XXXXXXXXXX'
   }
